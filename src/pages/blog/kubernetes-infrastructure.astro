@@ -1,0 +1,95 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+---
+
+<BlogLayout
+    title="Building Scalable Infrastructure with Kubernetes"
+    description="A guide to deploying and managing containerized applications at scale"
+    pubDate="2024-11-05"
+    tags={["Kubernetes", "DevOps", "Cloud"]}
+>
+    <p>
+        Kubernetes has become the de facto standard for container orchestration, enabling teams to
+        deploy, scale, and manage containerized applications with ease. In this guide, we'll explore
+        the fundamentals of building scalable infrastructure with Kubernetes.
+    </p>
+
+    <h2>What is Kubernetes?</h2>
+    <p>
+        Kubernetes (K8s) is an open-source container orchestration platform that automates the
+        deployment, scaling, and management of containerized applications. Originally developed by
+        Google, it's now maintained by the Cloud Native Computing Foundation (CNCF).
+    </p>
+
+    <h2>Core Concepts</h2>
+    <h3>Pods</h3>
+    <p>
+        The smallest deployable unit in Kubernetes. A Pod represents one or more containers that
+        share storage, network, and specifications for how to run.
+    </p>
+
+    <h3>Deployments</h3>
+    <p>
+        Deployments manage the desired state of your Pods, handling rolling updates and rollbacks
+        automatically.
+    </p>
+
+    <h3>Services</h3>
+    <p>
+        Services provide stable networking for Pods, enabling load balancing and service discovery.
+    </p>
+
+    <h2>Getting Started</h2>
+    <p>
+        Here's a simple Deployment manifest:
+    </p>
+
+    <pre><code is:raw>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:latest
+        ports:
+        - containerPort: 80</code></pre>
+
+    <h2>Best Practices</h2>
+    <ul>
+        <li>Use namespaces to organize resources</li>
+        <li>Implement resource limits and requests</li>
+        <li>Set up health checks with liveness and readiness probes</li>
+        <li>Use ConfigMaps and Secrets for configuration</li>
+        <li>Implement proper RBAC (Role-Based Access Control)</li>
+        <li>Monitor with Prometheus and Grafana</li>
+    </ul>
+
+    <h2>Scaling Your Applications</h2>
+    <p>
+        Kubernetes makes scaling trivial. You can manually scale:
+    </p>
+
+    <pre><code>kubectl scale deployment web-app --replicas=5</code></pre>
+
+    <p>
+        Or use the Horizontal Pod Autoscaler (HPA) for automatic scaling based on CPU, memory,
+        or custom metrics.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+        Kubernetes provides a powerful platform for building and managing scalable infrastructure.
+        While there's a learning curve, the benefits of automated deployments, self-healing, and
+        horizontal scaling make it worthwhile for production workloads.
+    </p>
+</BlogLayout>

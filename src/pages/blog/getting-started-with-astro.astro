@@ -1,0 +1,73 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+---
+
+<BlogLayout
+    title="Getting Started with Astro"
+    description="Learn how to build fast, content-focused websites using Astro"
+    pubDate="2024-11-15"
+    tags={["Astro", "Web Development", "SSG"]}
+>
+    <p>
+        Astro is a modern static site generator that focuses on delivering fast, content-focused websites.
+        One of its key features is that it ships zero JavaScript by default, making your sites incredibly fast.
+    </p>
+
+    <h2>Why Choose Astro?</h2>
+    <p>
+        Astro stands out from other frameworks for several reasons:
+    </p>
+
+    <ul>
+        <li><strong>Zero JavaScript by Default:</strong> Astro only ships the JavaScript you actually need</li>
+        <li><strong>Component Islands:</strong> Use components from React, Vue, Svelte, or any framework</li>
+        <li><strong>Fast by Default:</strong> Built-in performance optimizations</li>
+        <li><strong>Great Developer Experience:</strong> TypeScript support, HMR, and more</li>
+    </ul>
+
+    <h2>Getting Started</h2>
+    <p>
+        To create a new Astro project, run:
+    </p>
+
+    <pre><code>npm create astro@latest</code></pre>
+
+    <p>
+        This will guide you through setting up a new project. You can choose from several templates
+        including a minimal starter, blog, portfolio, and more.
+    </p>
+
+    <h2>Building Your First Page</h2>
+    <p>
+        Astro uses <code>.astro</code> files which combine HTML-like syntax with JavaScript.
+        Here's a simple example:
+    </p>
+
+    <pre><code is:raw>---
+const greeting = "Hello, World!";
+---
+
+&lt;h1&gt;{greeting}&lt;/h1&gt;
+&lt;p&gt;Welcome to my Astro site!&lt;/p&gt;</code></pre>
+
+    <h3>Components and Layouts</h3>
+    <p>
+        Astro makes it easy to create reusable components and layouts. Components are just Astro files
+        that you can import and use in other pages. Layouts are special components that wrap your page content.
+    </p>
+
+    <p>
+        This allows you to maintain consistency across your site while keeping your code DRY
+        (Don't Repeat Yourself).
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+        Astro is an excellent choice for building content-focused websites. Its performance-first
+        approach and flexibility make it perfect for blogs, documentation sites, portfolios, and more.
+    </p>
+
+    <blockquote>
+        "Astro lets you use your favorite UI framework while keeping your site fast and your bundle small."
+    </blockquote>
+</BlogLayout>

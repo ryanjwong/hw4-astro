@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import BlogCard from '../components/BlogCard.astro';
+
+const blogPosts = [
+    {
+        title: "Getting Started with Astro",
+        description: "Learn how to build fast, content-focused websites using Astro, a modern static site generator that ships zero JavaScript by default.",
+        pubDate: "2024-11-15",
+        url: "/blog/getting-started-with-astro",
+        tags: ["Astro", "Web Development", "SSG"]
+    },
+    {
+        title: "Understanding the View Transitions API",
+        description: "Explore the new View Transitions API and how it enables smooth page transitions in both single-page and multi-page applications.",
+        pubDate: "2024-11-10",
+        url: "/blog/view-transitions-api",
+        tags: ["JavaScript", "Web APIs", "UX"]
+    },
+    {
+        title: "Building Scalable Infrastructure with Kubernetes",
+        description: "A comprehensive guide to deploying and managing containerized applications at scale using Kubernetes and modern DevOps practices.",
+        pubDate: "2024-11-05",
+        url: "/blog/kubernetes-infrastructure",
+        tags: ["Kubernetes", "DevOps", "Cloud"]
+    },
+    {
+        title: "Form Validation Best Practices",
+        description: "Learn about client-side form validation using HTML5, CSS, and JavaScript, including the Constraint Validation API and custom error messages.",
+        pubDate: "2024-10-28",
+        url: "/blog/form-validation-best-practices",
+        tags: ["HTML", "JavaScript", "Forms"]
+    },
+    {
+        title: "CSS Variables and Theming",
+        description: "Master CSS custom properties to create flexible, maintainable theme systems with light and dark mode support using localStorage.",
+        pubDate: "2024-10-20",
+        url: "/blog/css-variables-theming",
+        tags: ["CSS", "Design", "Accessibility"]
+    }
+].sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+---
+
+<BaseLayout title="Tech Blog - Home">
+    <Header title="Tech Blog" />
+    <main>
+        <section class="blog-list">
+            <h2 class="section-title">Recent Posts</h2>
+            <div class="posts-grid">
+                {blogPosts.map(post => (
+                    <BlogCard
+                        title={post.title}
+                        description={post.description}
+                        pubDate={post.pubDate}
+                        url={post.url}
+                        tags={post.tags}
+                    />
+                ))}
+            </div>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+    main {
+        padding-bottom: 4rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--color-text);
+    }
+
+    .posts-grid {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .posts-grid {
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        }
+    }
+</style>
